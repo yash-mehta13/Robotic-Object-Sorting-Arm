@@ -7,7 +7,7 @@ name = "sortarm"
 version = "1.0.0"
 description = "Vision host and UART client for the Robotic Object Sorting Arm (Arduino UNO, 4-DOF)"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [
     "opencv-python>=4.5",
