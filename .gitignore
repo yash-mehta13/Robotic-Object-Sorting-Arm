@@ -1,0 +1,28 @@
+# firmware host builds
+firmware/build/
+
+# Arduino / PlatformIO
+*.hex
+*.elf
+.pio/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# runtime logs
+sort_log.csv
+Circle_log.csv
+*.trace.csv
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

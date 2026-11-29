@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 610" width="1040" height="610" role="img" aria-labelledby="t d">
+  <title id="t">System architecture</title>
+  <desc id="d">Webcam feeds a Python/OpenCV host which sends SORT commands over UART to Arduino UNO firmware, which drives four servos with synchronised PWM.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .h { font-size: 15px; font-weight: 700; }
+    .sub { font-size: 11.5px; fill: #57606a; }
+    .b { font-size: 12.5px; font-weight: 600; }
+    .s { font-size: 10.5px; fill: #57606a; }
+    .lbl { font-size: 11px; font-weight: 600; fill: #57606a; }
+    .host { fill: #e8f1fc; stroke: #2a78d6; }
+    .fw { fill: #e6f6ef; stroke: #1baf7a; }
+    .hw { fill: #fdf3e2; stroke: #e8a33d; }
+    .pwr { fill: #fde8ee; stroke: #c63d6b; }
+    .box { fill: #ffffff; stroke-width: 1.2; }
+    .panel { stroke-width: 1.5; }
+    .arrow { stroke: #57606a; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+    .flow { stroke: #8c959f; stroke-width: 1.3; fill: none; marker-end: url(#a2); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="610" rx="14" fill="#ffffff"/>
+
+  <!-- Webcam -->
+  <rect x="94" y="34" width="160" height="50" rx="8" class="box host"/>
+  <text x="174" y="56" text-anchor="middle" class="b">Overhead webcam</text>
+  <text x="174" y="72" text-anchor="middle" class="s">Logitech · views pick station</text>
+  <path d="M174 84 V126" class="arrow"/>
+  <text x="182" y="110" class="lbl">frames</text>
+
+  <!-- ============ Column 1: host ============ -->
+  <rect x="24" y="130" width="300" height="456" rx="12" class="panel host"/>
+  <text x="44" y="156" class="h">PC · Python + OpenCV</text>
+  <text x="44" y="172" class="sub">host/sortarm — decides WHICH bin</text>
+
+  <rect x="44" y="186" width="260" height="40" rx="7" class="box host"/>
+  <text x="174" y="211" text-anchor="middle" class="b">Capture frame</text>
+  <path d="M174 226 V239" class="flow"/>
+  <rect x="44" y="241" width="260" height="40" rx="7" class="box host"/>
+  <text x="174" y="259" text-anchor="middle" class="b">Grayscale + median blur</text>
+  <text x="174" y="273" text-anchor="middle" class="s">suppress sensor noise</text>
+  <path d="M174 281 V294" class="flow"/>
+  <rect x="44" y="296" width="260" height="40" rx="7" class="box host"/>
+  <text x="174" y="314" text-anchor="middle" class="b">Hough Circle Transform</text>
+  <text x="174" y="328" text-anchor="middle" class="s">object centre + radius</text>
+  <path d="M174 336 V349" class="flow"/>
+  <rect x="44" y="351" width="260" height="40" rx="7" class="box host"/>
+  <text x="174" y="369" text-anchor="middle" class="b">Patch-average BGR → HSV</text>
+  <text x="174" y="383" text-anchor="middle" class="s">red / green / blue → R / G / B</text>
+  <path d="M174 391 V404" class="flow"/>
+  <rect x="44" y="406" width="260" height="40" rx="7" class="box host"/>
+  <text x="174" y="424" text-anchor="middle" class="b">Debounce (N stable frames)</text>
+  <text x="174" y="438" text-anchor="middle" class="s">one command per object</text>
+  <path d="M174 446 V459" class="flow"/>
+  <rect x="44" y="461" width="260" height="46" rx="7" class="box host"/>
+  <text x="174" y="480" text-anchor="middle" class="b">ArmLink (pyserial)</text>
+  <text x="174" y="496" text-anchor="middle" class="s">send SORT R · wait for EVT DONE</text>
+  <rect x="44" y="527" width="260" height="40" rx="7" class="box" stroke="#2a78d6" stroke-dasharray="4 3"/>
+  <text x="174" y="545" text-anchor="middle" class="b">sort_log.csv</text>
+  <text x="174" y="559" text-anchor="middle" class="s">time · x · y · radius · colour · bin</text>
+  <path d="M174 507 V524" class="flow"/>
+
+  <!-- UART link -->
+  <path d="M304 484 H346 V206 H396" class="arrow" marker-start="url(#a)"/>
+  <text transform="translate(338 420) rotate(-90)" text-anchor="middle" class="lbl">USB · UART 115200 8N1</text>
+
+  <!-- ============ Column 2: firmware ============ -->
+  <rect x="396" y="130" width="300" height="456" rx="12" class="panel fw"/>
+  <text x="416" y="156" class="h">Arduino UNO · ATmega328P</text>
+  <text x="416" y="172" class="sub">firmware/sorting_arm — decides HOW to move</text>
+
+  <rect x="416" y="186" width="260" height="40" rx="7" class="box fw"/>
+  <text x="546" y="204" text-anchor="middle" class="b">LineReader</text>
+  <text x="546" y="218" text-anchor="middle" class="s">UART bytes → command lines</text>
+  <path d="M546 226 V239" class="flow"/>
+  <rect x="416" y="241" width="260" height="40" rx="7" class="box fw"/>
+  <text x="546" y="259" text-anchor="middle" class="b">ArmController</text>
+  <text x="546" y="273" text-anchor="middle" class="s">parse · validate · IDLE / MOVING / SORTING</text>
+  <path d="M546 281 V294" class="flow"/>
+  <rect x="416" y="296" width="260" height="40" rx="7" class="box fw"/>
+  <text x="546" y="314" text-anchor="middle" class="b">SortSequencer</text>
+  <text x="546" y="328" text-anchor="middle" class="s">approach · grip · lift · move · release</text>
+  <path d="M546 336 V349" class="flow"/>
+  <rect x="416" y="351" width="260" height="40" rx="7" class="box fw"/>
+  <text x="546" y="369" text-anchor="middle" class="b">SyncMove</text>
+  <text x="546" y="383" text-anchor="middle" class="s">quintic profile · all joints in lockstep</text>
+  <path d="M546 391 V404" class="flow"/>
+  <rect x="416" y="406" width="260" height="40" rx="7" class="box fw"/>
+  <text x="546" y="424" text-anchor="middle" class="b">50 Hz control tick</text>
+  <text x="546" y="438" text-anchor="middle" class="s">ServoDriver → Servo.writeMicroseconds()</text>
+
+  <rect x="416" y="476" width="260" height="46" rx="7" class="box" stroke="#1baf7a" stroke-dasharray="4 3"/>
+  <text x="546" y="495" text-anchor="middle" class="b">Calibration · EEPROM</text>
+  <text x="546" y="511" text-anchor="middle" class="s">9 taught waypoints + grip angles · CRC-8</text>
+  <path d="M676 499 H686 V316 H680" class="flow"/>
+  <text x="416" y="548" class="s">Same core compiles on a PC for unit tests</text>
+  <text x="416" y="563" class="s">and the simulator (firmware/test, firmware/sim).</text>
+
+  <!-- PWM bus -->
+  <path d="M676 426 H712 V200" stroke="#57606a" stroke-width="1.6" fill="none"/>
+  <path d="M712 206 H754" class="arrow"/>
+  <path d="M712 261 H754" class="arrow"/>
+  <path d="M712 316 H754" class="arrow"/>
+  <path d="M712 371 H754" class="arrow"/>
+  <text transform="translate(704 330) rotate(-90)" text-anchor="middle" class="lbl">PWM · 50 Hz · 544–2400 µs</text>
+
+  <!-- ============ Column 3: hardware ============ -->
+  <rect x="736" y="130" width="280" height="456" rx="12" class="panel hw"/>
+  <text x="756" y="156" class="h">4-DOF arm · 400 g payload</text>
+  <text x="756" y="172" class="sub">servo joints, reach ≈ 23 cm</text>
+
+  <rect x="756" y="186" width="240" height="40" rx="7" class="box hw"/>
+  <text x="768" y="204" class="b">J0 Base · MG995</text>
+  <text x="768" y="218" class="s">pin D3 · rotate left / right</text>
+  <rect x="756" y="241" width="240" height="40" rx="7" class="box hw"/>
+  <text x="768" y="259" class="b">J1 Shoulder · MG995</text>
+  <text x="768" y="273" class="s">pin D5 · lift / lower</text>
+  <rect x="756" y="296" width="240" height="40" rx="7" class="box hw"/>
+  <text x="768" y="314" class="b">J2 Elbow · SG90</text>
+  <text x="768" y="328" class="s">pin D6 · reach / extend</text>
+  <rect x="756" y="351" width="240" height="40" rx="7" class="box hw"/>
+  <text x="768" y="369" class="b">J3 Gripper · SG90</text>
+  <text x="768" y="383" class="s">pin D9 · open / close</text>
+
+  <rect x="756" y="456" width="240" height="50" rx="7" class="box pwr"/>
+  <text x="876" y="477" text-anchor="middle" class="b">External 5–6 V supply, ≥ 3 A</text>
+  <text x="876" y="494" text-anchor="middle" class="s">powers servos · GND shared with UNO</text>
+  <path d="M876 456 V394" stroke="#c63d6b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="884" y="428" class="lbl" style="fill:#c63d6b">servo power</text>
+  <text x="756" y="540" class="s">Servos are never powered from the UNO's</text>
+  <text x="756" y="555" class="s">5 V pin: MG995 stall current exceeds 1 A.</text>
+</svg>

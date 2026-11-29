@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Wiring diagram</title>
+  <desc id="d">Arduino UNO pins D3, D5, D6 and D9 drive the signal wires of the base, shoulder, elbow and gripper servos. A separate 5 to 6 volt supply powers the servos; its ground is shared with the UNO.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .h { font-size: 14px; font-weight: 700; }
+    .b { font-size: 12.5px; font-weight: 600; }
+    .s { font-size: 11px; fill: #57606a; }
+    .pin { font-size: 11.5px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .sig { stroke: #e8a33d; stroke-width: 2.4; fill: none; }
+    .vcc { stroke: #d1242f; stroke-width: 2.4; fill: none; }
+    .gnd { stroke: #3b3f45; stroke-width: 2.4; fill: none; }
+    .usb { stroke: #2a78d6; stroke-width: 2.4; fill: none; }
+  </style>
+  <rect width="1000" height="540" rx="14" fill="#ffffff"/>
+
+  <!-- PC -->
+  <rect x="110" y="20" width="160" height="48" rx="8" fill="#e8f1fc" stroke="#2a78d6"/>
+  <text x="190" y="42" text-anchor="middle" class="b">PC (vision host)</text>
+  <text x="190" y="58" text-anchor="middle" class="s">python -m sortarm run</text>
+  <path d="M190 68 V120" class="usb"/>
+  <text x="198" y="98" class="s">USB: UART 115200 + 5 V logic</text>
+
+  <!-- UNO -->
+  <rect x="60" y="120" width="260" height="300" rx="10" fill="#e6f6ef" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="80" y="148" class="h">Arduino UNO</text>
+  <text x="80" y="166" class="s">ATmega328P · 16 MHz</text>
+  <text x="80" y="184" class="s">firmware/sorting_arm</text>
+  <g class="pin">
+    <text x="296" y="174" text-anchor="end">D3</text>
+    <text x="296" y="214" text-anchor="end">D5</text>
+    <text x="296" y="254" text-anchor="end">D6</text>
+    <text x="296" y="294" text-anchor="end">D9</text>
+    <text x="296" y="364" text-anchor="end">GND</text>
+  </g>
+  <circle cx="320" cy="170" r="4" fill="#1f2328"/>
+  <circle cx="320" cy="210" r="4" fill="#1f2328"/>
+  <circle cx="320" cy="250" r="4" fill="#1f2328"/>
+  <circle cx="320" cy="290" r="4" fill="#1f2328"/>
+  <circle cx="320" cy="360" r="4" fill="#1f2328"/>
+  <text x="80" y="396" class="s">Do NOT feed servos from the UNO 5 V pin.</text>
+
+  <!-- signal wires -->
+  <path d="M320 170 H450 V118 H650" class="sig"/>
+  <path d="M320 210 H470 V198 H650" class="sig"/>
+  <path d="M320 250 H490 V278 H650" class="sig"/>
+  <path d="M320 290 H510 V358 H650" class="sig"/>
+
+  <!-- +V bus -->
+  <path d="M610 140 V440" class="vcc"/>
+  <path d="M610 140 H650 M610 220 H650 M610 300 H650 M610 380 H650" class="vcc"/>
+  <circle cx="610" cy="220" r="3.5" fill="#d1242f"/>
+  <circle cx="610" cy="300" r="3.5" fill="#d1242f"/>
+  <circle cx="610" cy="380" r="3.5" fill="#d1242f"/>
+
+  <!-- servos -->
+  <g>
+    <rect x="650" y="100" width="280" height="58" rx="8" fill="#fdf3e2" stroke="#e8a33d"/>
+    <text x="664" y="124" class="b">J0 Base · MG995</text>
+    <text x="664" y="142" class="s">S ← D3 · + ← bus · − → GND</text>
+    <rect x="650" y="180" width="280" height="58" rx="8" fill="#fdf3e2" stroke="#e8a33d"/>
+    <text x="664" y="204" class="b">J1 Shoulder · MG995</text>
+    <text x="664" y="222" class="s">S ← D5 · + ← bus · − → GND</text>
+    <rect x="650" y="260" width="280" height="58" rx="8" fill="#fdf3e2" stroke="#e8a33d"/>
+    <text x="664" y="284" class="b">J2 Elbow · SG90</text>
+    <text x="664" y="302" class="s">S ← D6 · + ← bus · − → GND</text>
+    <rect x="650" y="340" width="280" height="58" rx="8" fill="#fdf3e2" stroke="#e8a33d"/>
+    <text x="664" y="364" class="b">J3 Gripper · SG90</text>
+    <text x="664" y="382" class="s">S ← D9 · + ← bus · − → GND</text>
+  </g>
+
+  <!-- GND bus (right) -->
+  <path d="M930 129 H966 M930 209 H966 M930 289 H966 M930 369 H966" class="gnd"/>
+  <path d="M966 129 V490 H640" class="gnd"/>
+  <circle cx="966" cy="209" r="3.5" fill="#3b3f45"/>
+  <circle cx="966" cy="289" r="3.5" fill="#3b3f45"/>
+  <circle cx="966" cy="369" r="3.5" fill="#3b3f45"/>
+  <!-- UNO GND to supply -->
+  <path d="M320 360 H380 V490 H420" class="gnd"/>
+
+  <!-- supply -->
+  <rect x="420" y="440" width="220" height="70" rx="8" fill="#fde8ee" stroke="#c63d6b"/>
+  <text x="530" y="462" text-anchor="middle" class="b">5–6 V DC supply, ≥ 3 A</text>
+  <text x="530" y="479" text-anchor="middle" class="s">+ to servo bus · − to common GND</text>
+  <text x="530" y="496" text-anchor="middle" class="s">1000 µF electrolytic across + / −</text>
+  <text x="624" y="456" text-anchor="end" class="pin" style="fill:#d1242f">+</text>
+
+  <!-- legend -->
+  <g transform="translate(24 470)">
+    <path d="M0 0 H26" class="sig"/><text x="34" y="4" class="s">signal (PWM)</text>
+    <path d="M0 20 H26" class="vcc"/><text x="34" y="24" class="s">+5–6 V servo power</text>
+    <path d="M0 40 H26" class="gnd"/><text x="34" y="44" class="s">ground (common)</text>
+    <path d="M190 0 H216" class="usb"/><text x="224" y="4" class="s">USB</text>
+  </g>
+</svg>

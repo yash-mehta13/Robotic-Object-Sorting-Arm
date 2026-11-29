@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="t d">
+  <title id="t">Workspace layout (top view)</title>
+  <desc id="d">Top view of the default layout: arm base at the centre, pick station under the webcam at 30 degrees, red bin at 90, green at 130 and blue at 170 degrees of base rotation.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .h { font-size: 15px; font-weight: 700; }
+    .b { font-size: 12.5px; font-weight: 600; }
+    .s { font-size: 11px; fill: #57606a; }
+    .ray { stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+  </style>
+  <rect width="1000" height="500" rx="14" fill="#ffffff"/>
+  <text x="24" y="34" class="h">Workspace, top view — default (placeholder) waypoints</text>
+  <text x="24" y="52" class="s">Angles are base-servo angles. Teach your own positions with CAL HERE; see docs/calibration.md.</text>
+
+  <!-- table edge and reach -->
+  <path d="M120 420 H880" stroke="#c9ccd1" stroke-width="2"/>
+  <path d="M790 420 A290 290 0 0 0 210 420" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="790" y="440" text-anchor="middle" class="s">0°</text>
+  <text x="210" y="440" text-anchor="middle" class="s">180°</text>
+  <text x="500" y="122" text-anchor="middle" class="s">max reach ≈ 23 cm</text>
+
+  <!-- rays from base -->
+  <path d="M500 420 L690.5 310" class="ray"/>
+  <path d="M500 420 L500 200" class="ray"/>
+  <path d="M500 420 L358.6 251.5" class="ray"/>
+  <path d="M500 420 L283.3 381.8" class="ray"/>
+
+  <!-- base -->
+  <circle cx="500" cy="420" r="38" fill="#fdf3e2" stroke="#e8a33d" stroke-width="1.5"/>
+  <text x="500" y="417" text-anchor="middle" class="b">Base</text>
+  <text x="500" y="432" text-anchor="middle" class="s">J0</text>
+
+  <!-- pick station at 30° -->
+  <circle cx="690.5" cy="310" r="34" fill="#f3f4f6" stroke="#57606a" stroke-width="1.4"/>
+  <circle cx="690.5" cy="310" r="15" fill="#d1242f" opacity="0.85"/>
+  <text x="740" y="304" class="b">Pick station · 30°</text>
+  <text x="740" y="320" class="s">PICK_APPROACH / PICK</text>
+  <text x="740" y="336" class="s">light background for good contrast</text>
+  <!-- camera -->
+  <path d="M690.5 222 L655 276 M690.5 222 L726 276" stroke="#2a78d6" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <rect x="660" y="196" width="61" height="26" rx="5" fill="#e8f1fc" stroke="#2a78d6"/>
+  <text x="690.5" y="213" text-anchor="middle" class="s" style="fill:#2a78d6;font-weight:600">webcam</text>
+
+  <!-- bins -->
+  <rect x="465" y="165" width="70" height="70" rx="6" fill="#fde2e2" stroke="#d1242f" stroke-width="1.5"/>
+  <text x="500" y="205" text-anchor="middle" class="b" style="fill:#b3121c">R</text>
+  <text x="500" y="152" text-anchor="middle" class="b">Red bin · 90°</text>
+
+  <rect x="323.6" y="216.5" width="70" height="70" rx="6" fill="#dcf3e8" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="358.6" y="256.5" text-anchor="middle" class="b" style="fill:#0f7a53">G</text>
+  <text x="300" y="206" text-anchor="middle" class="b">Green bin · 130°</text>
+
+  <rect x="248.3" y="346.8" width="70" height="70" rx="6" fill="#dde9fb" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="283.3" y="386.8" text-anchor="middle" class="b" style="fill:#1a5bab">B</text>
+  <text x="130" y="372" text-anchor="middle" class="b">Blue bin · 170°</text>
+  <text x="130" y="388" text-anchor="middle" class="s">&lt;bin&gt;_APPROACH above,</text>
+  <text x="130" y="402" text-anchor="middle" class="s">&lt;bin&gt;_PLACE inside</text>
+
+  <text x="24" y="476" class="s">The arm parks at HOME (90°) between cycles so the camera sees an empty pick station; the host only sends the next SORT after EVT DONE.</text>
+</svg>
