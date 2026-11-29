@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  firmware-unit-tests:
+    name: Firmware core (host unit tests + simulator)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: make -C firmware test
+      - name: Simulated sort cycle
+        run: |
+          make -C firmware sim
+          printf 'VERBOSE ON\nSORT R\nSORT G\nSORT B\nSTATUS\n' | firmware/build/arm_sim | tee sim.log
+          grep -q "EVT DONE SORT B 1" sim.log
+
+  firmware-uno-build:
+    name: Firmware build (Arduino UNO)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install core and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install Servo
+      - name: Compile for arduino:avr:uno
+        run: arduino-cli compile --fqbn arduino:avr:uno --warnings all firmware/sorting_arm
+
+  host:
+    name: Python host (${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    defaults:
+      run:
+        working-directory: host
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: pip install opencv-python-headless numpy pyserial pytest
+      - name: Test
+        run: PYTHONPATH=. pytest -q
